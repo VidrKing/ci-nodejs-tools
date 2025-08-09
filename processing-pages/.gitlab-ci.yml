@@ -1,0 +1,18 @@
+image: alpine:latest
+
+pages:
+  stage: deploy
+  tags:
+    - docker-runner
+  script:
+    - echo "Обработка файлов..."
+    - mkdir -p public # Создаем папку public, если она не существует
+    - |
+      for file in $(ls -p | grep -v / | grep -v .gitlab-ci.yml); do
+        mv "$file" "public/${file}.update" # Перемещаем файлы в папку public и добавляем .update к имени
+      done
+  artifacts:
+    paths:
+      - public # Сохраняем папку public как артефакт
+  only:
+    - main

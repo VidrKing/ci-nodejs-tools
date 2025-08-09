@@ -1,0 +1,25 @@
+variables:
+  GITLAB_API: "<$ССЫЛКА_НА_НУЖНЫЙ_ТОКЕН>"
+
+image: ubuntu:24.04
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: always
+    - when: never
+
+stages:
+  - test
+
+test_job:
+  stage: test
+  tags:
+    - docker-runner
+  script:
+    - apt-get update && apt-get install -y tree
+    - tree -L 3
+    - ls "${FILE_PATH}"
+  artifacts:
+    paths:
+      - "${FILE_PATH}"

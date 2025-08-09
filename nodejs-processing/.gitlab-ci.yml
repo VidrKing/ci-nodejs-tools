@@ -1,0 +1,4 @@
+include:
+    - project: 'psb-sandbox/ci-nodejs-tools/shared-nodejs-pipeline'
+      ref: 'мусорка'
+      file: '/.gitlab-ci.yml'
